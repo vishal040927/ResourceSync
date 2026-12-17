@@ -1,0 +1,56 @@
+﻿# Secrets and environment files
+.env
+.env.*
+!.env.example
+**/application.properties
+**/application-*.properties
+**/application.yml
+**/application-*.yml
+**/*credentials*
+**/*secret*
+
+# Java / Maven
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Python
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+
+# Research datasets - keep raw and processed data outside Git
+research-data/raw/
+research-data/processed/
+research-data/validation/
+
+# Model artifacts and checkpoints
+**/checkpoints/
+**/models/
+**/*.joblib
+**/*.pkl
+
+# Logs and archives
+*.log
+*.zip
+
+# IDE and operating system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Uploaded hospital data and runtime diagnostics
+**/uploads/
+**/startup-error.txt
+**/*.backup
+**/*.bak
+
+audit_files.txt
