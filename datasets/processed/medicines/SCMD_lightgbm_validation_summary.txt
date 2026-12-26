@@ -1,0 +1,40 @@
+SCMD POOLED LIGHTGBM VALIDATION REPORT
+======================================================================
+Series: 92,045
+Training observations: 644,315
+Training period: April 2019 - March 2024
+Validation period: April 2024 - March 2025
+Forecast: recursive 12-month horizon
+Target: monthly quantity issued
+Model: pooled LightGBM research candidate
+
+LIGHTGBM
+macro_mae: 5292.513786
+macro_wape: 0.295431
+macro_mase: 1.131129
+macro_bias: -2011.668813
+median_mae: 251.036821
+median_wape: 0.257538
+median_mase: 0.909914
+
+PERSISTENCE
+macro_mae: 3346.094318
+macro_wape: 0.349951
+macro_mase: 1.259332
+macro_bias: -504.377047
+median_mae: 289.333333
+median_wape: 0.286550
+median_mase: 1.028030
+
+SERIES-LEVEL COMPARISON
+LightGBM wins: 55,779
+Persistence wins: 36,266
+Ties: 0
+
+No final test data was used for model selection.
+This is research-only and not a production model.
+Elapsed seconds: 84.5
+Model: D:\ResourceSync\ml-service\models\research_only\medicines\scmd_pooled_lightgbm_validation.txt
+Series metrics: D:\ResourceSync\datasets\processed\medicines\SCMD_lightgbm_validation_series_metrics.csv
+Horizon metrics: D:\ResourceSync\datasets\processed\medicines\SCMD_lightgbm_validation_horizon_metrics.csv
+RESULT: PASS

@@ -1,0 +1,37 @@
+SCMD BASELINE BENCHMARK SUMMARY
+======================================================================
+Series evaluated: 92,045
+Observations per series: 84
+Training history: 201904-202403 (60 months)
+Validation:       202404-202503 (12 months)
+Final test:       202504-202603 (12 months)
+
+METRICS ARE MACRO-AVERAGES ACROSS TRUST-PRODUCT-UNIT SERIES.
+Different product units are not added together.
+
+VALIDATION RESULTS
+----------------------------------------------------------------------
+PERSISTENCE: Macro MAE=3346.094318; Macro WAPE=0.349951; Macro MASE=1.259332; Macro Bias=-504.377047
+SEASONAL_NAIVE: Macro MAE=3697.204353; Macro WAPE=0.383431; Macro MASE=1.356859; Macro Bias=-549.462474
+
+TEST RESULTS
+----------------------------------------------------------------------
+PERSISTENCE: Macro MAE=3189.069440; Macro WAPE=0.362413; Macro MASE=1.224054; Macro Bias=414.351445
+SEASONAL_NAIVE: Macro MAE=3517.341792; Macro WAPE=0.404828; Macro MASE=1.316094; Macro Bias=464.445310
+
+INTEGRITY
+Panel rows scanned: 8,343,436
+Selected observations: 7,731,780
+Complete series: 92,045
+Duplicates: 0
+Invalid quantities: 0
+Negative quantities: 0
+Unexpected months: 0
+
+Validation results are for baseline comparison.
+Test results are final holdout evidence and must not be used
+to select or tune models.
+
+Per-series metrics: D:\ResourceSync\datasets\processed\medicines\SCMD_baseline_series_metrics.csv
+Horizon metrics: D:\ResourceSync\datasets\processed\medicines\SCMD_baseline_horizon_metrics.csv
+RESULT: PASS

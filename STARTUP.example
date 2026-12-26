@@ -1,0 +1,2 @@
+Set-Location D:\ResourceSync\startup
+.\start-resourcesync.example.ps1

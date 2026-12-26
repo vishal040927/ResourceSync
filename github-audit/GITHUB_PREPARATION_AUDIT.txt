@@ -1,0 +1,682 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261226143052
+Username: LAPTOP-M82KNU5N\vishal
+RunAs User: LAPTOP-M82KNU5N\vishal
+Configuration Name:
+Machine: LAPTOP-M82KNU5N (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 29516
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\ResourceSync\github-audit\GITHUB_PREPARATION_AUDIT.txt
+PS D:\ResourceSync> Write-Host "`n========== 1. GIT STATUS ==========" -ForegroundColor Cyan
+
+========== 1. GIT STATUS ==========
+PS D:\ResourceSync> git --version
+git version 2.54.0.windows.1
+PS D:\ResourceSync> git lfs version
+git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)
+PS D:\ResourceSync> git status --short --untracked-files=all
+?? ml-service/models/research_only/medicines/scmd_pooled_lightgbm_validation.txt
+?? ml-service/requirements.txt
+?? ml-service/tests/test_api_contracts.py
+?? startup/start-backend.example.ps1
+?? startup/start-frontend.example.ps1
+?? startup/start-ml-service.example.ps1
+?? startup/start-resourcesync.example.ps1
+PS D:\ResourceSync> git remote -v
+
+PS D:\ResourceSync> Write-Host "`n========== 2. PROJECT FILE INVENTORY ==========" -ForegroundColor Cyan
+
+========== 2. PROJECT FILE INVENTORY ==========
+PS D:\ResourceSync> $Files = Get-ChildItem D:\ResourceSync -Recurse -File -Force |
+    Where-Object {
+        $_.FullName -notmatch '\\(\.git|\.venv|node_modules|target|dist|__pycache__|\.pytest_cache)\\'
+    }
+PS D:\ResourceSync> [PSCustomObject]@{
+    FileCount = $Files.Count
+    TotalGB = [math]::Round((($Files | Measure-Object Length -Sum).Sum / 1GB), 3)
+} | Format-List
+
+
+FileCount : 647
+TotalGB   : 3.88
+
+
+
+PS D:\ResourceSync> Write-Host "`n========== 3. LARGE FILES ==========" -ForegroundColor Cyan
+
+========== 3. LARGE FILES ==========
+PS D:\ResourceSync> $Files |
+    Where-Object { $_.Length -ge 50MB } |
+    Sort-Object Length -Descending |
+    Select-Object @{
+        Name = "RelativePath"
+        Expression = { $_.FullName.Substring("D:\ResourceSync\".Length) }
+    }, @{
+        Name = "SizeMB"
+        Expression = { [math]::Round($_.Length / 1MB, 2) }
+    } |
+    Format-Table -AutoSize
+
+RelativePath                                                                  SizeMB
+------------                                                                  ------
+datasets\processed\medicines\SCMD_research_candidates_strict_observations.csv 803.27
+datasets\processed\medicines\SCMD_trust_product_unit_continuity.csv             94.1
+datasets\processed\medicines\SCMD_baseline_series_metrics.csv                  62.95
+
+
+PS D:\ResourceSync> Write-Host "`n========== 4. ENVIRONMENT AND SECRET-LIKE FILE INVENTORY ==========" -ForegroundColor Cyan
+
+========== 4. ENVIRONMENT AND SECRET-LIKE FILE INVENTORY ==========
+PS D:\ResourceSync> $Files |
+    Where-Object {
+        $_.Name -match '(?i)^\.env($|\.)|secret|credential|password|private.?key|token'
+    } |
+    Select-Object @{
+        Name = "RelativePath"
+        Expression = { $_.FullName.Substring("D:\ResourceSync\".Length) }
+    }, Length |
+    Format-Table -AutoSize
+
+RelativePath         Length
+------------         ------
+backend\.env            486
+backend\.env.example    652
+backend\.env.local      105
+
+
+PS D:\ResourceSync> Write-Host "`n========== 5. CERTIFICATE AND KEY FILES ==========" -ForegroundColor Cyan
+
+========== 5. CERTIFICATE AND KEY FILES ==========
+PS D:\ResourceSync> $Files |
+    Where-Object {
+        $_.Extension -match '(?i)^\.(pem|key|p12|pfx|cer|crt)$'
+    } |
+    Select-Object @{
+        Name = "RelativePath"
+        Expression = { $_.FullName.Substring("D:\ResourceSync\".Length) }
+    }, Length |
+    Format-Table -AutoSize
+PS D:\ResourceSync> Write-Host "`n========== 6. BACKEND UPLOAD FILE SUMMARY ==========" -ForegroundColor Cyan
+
+========== 6. BACKEND UPLOAD FILE SUMMARY ==========
+PS D:\ResourceSync> $UploadFiles = Get-ChildItem "backend\uploads\csv-imports" -File -Filter "*.csv"
+PS D:\ResourceSync> $UploadFiles |
+    ForEach-Object {
+        $Rows = @(Import-Csv $_.FullName)
+        $Headers = if ($Rows.Count -gt 0) {
+            @($Rows[0].PSObject.Properties.Name)
+        } else {
+            @()
+        }
+
+        $Sources = @(
+            $Rows |
+            ForEach-Object { $_.dataSource } |
+            Where-Object { $_ } |
+            Sort-Object -Unique
+        )
+
+        [PSCustomObject]@{
+            File = $_.Name
+            Rows = $Rows.Count
+            Columns = $Headers.Count
+            DataSources = $Sources -join "; "
+            SizeKB = [math]::Round($_.Length / 1KB, 2)
+            Headers = $Headers -join ", "
+        }
+    } | Format-List
+
+
+File        : 0028d774-7bff-434e-a986-73dffb39f849.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 010cda44-206e-4b6b-b187-b5e21dcc82a8.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 020e23c6-0dd3-433d-aa0d-b314073f3cef.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 08b34597-9b5a-4655-ad87-d5c9f7705fe5.csv
+Rows        : 180
+Columns     : 25
+DataSources : DEMO_SCENARIO_NOT_A_HOSPITAL_RECORD
+SizeKB      : 36.28
+Headers     : observationDate, departmentCode, resourceCode, oxygenAssetType, cylinderSizeCode, unitOfMeasurement,
+              openingStock, replenishmentReceived, consumptionQuantity, demandQuantity, unmetDemandQuantity,
+              lossQuantity, auditAdjustmentSigned, closingStock, emptyCylindersOnHand, flowUnit, avgFlowRate,
+              peakFlowRate, uptimeHours, supplierOrderPlacedQty, expectedDeliveryDate, actualLeadTimeDays,
+              dataReliability, dataSource, remarks
+
+File        : 095f333f-5cd6-4988-95e6-21ef28d887c9.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 1cbdedd3-cede-4ba7-bb11-3fb71c56dbbd.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 1e0e8cb2-705f-4995-acd4-6b85d35771a7.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 217f90ab-dd61-43d1-b7e5-ab2ce5d663c0.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 2afaac8f-6225-4958-82da-cc6ee4993b69.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 37590aed-5e28-4f8a-80b1-6c5bda26159c.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 398f108e-efb2-4b21-8969-72eade80f582.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 44fe6ac9-f016-441d-b18c-cdccb8c651bb.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 514871ff-4936-432f-a56a-64f1dcf66357.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 57684455-609a-4773-997e-19f3e0c555f7.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 64717544-fc1c-4dbe-8052-315e09032fe4.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 715f3d53-3e8b-4b74-9c27-1fcf5a918b43.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 944312a1-7830-4286-88f2-bc921846a0f1.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : 97634f98-a701-4b7a-8d2b-e10dbb299152.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : acfdf76c-28e3-4f85-a98c-67a12520244c.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : aec8b504-ca84-464d-ba81-bc2b838f0d19.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : b36b643a-3374-4668-b832-6be86c8ef99b.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : b61dad40-cab1-4127-90f6-010cfa64da69.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : b7518cca-4c2e-433c-88fb-0f6c63c098dc.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : b752386d-4a5a-45bc-8c64-169b2c3fa58e.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : c80ec218-ab2e-4e4b-80ba-67f796225554.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : cb4cf5f4-b799-46db-8f17-f545978ed395.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : cc861a63-2def-4cee-b57c-77bea054e626.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : d25837d6-b0b5-4720-a906-083fd845c3ab.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : d3b0e2db-9ec9-405e-bf0c-49737760db92.csv
+Rows        : 720
+Columns     : 27
+DataSources : DEMO_SCENARIO_NOT_A_HOSPITAL_RECORD
+SizeKB      : 165.66
+Headers     : observationDate, departmentCode, resourceCode, medicineCode, strength, formulation, unitOfMeasurement,
+              openingStock, replenishmentReceived, quantityIssuedDispensed, consumptionQuantity, demandQuantity,
+              unmetDemandQuantity, returnToStockQuantity, expiredQuantity, writeOffDamagedQuantity,
+              auditAdjustmentSigned, adjustmentRemarks, closingStock, stockoutFlag, supplierOrderPlacedQty,
+              expectedDeliveryDate, actualLeadTimeDays, primaryBatchReference, dataReliability, dataSource, remarks
+
+File        : d67ecb09-2ca0-4ef5-91f2-108736d7f41e.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : d693ac85-9498-4132-9b48-be73a7a6db76.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : dfb77e28-7e27-4703-bbef-afaab5108751.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : e7a3d6e8-8ea1-4b1f-939c-f63e36b5b9f4.csv
+Rows        : 2
+Columns     : 12
+DataSources : HOSPITAL_ERP_EXPORT
+SizeKB      : 0.42
+Headers     : snapshotDate, departmentCode, resourceCode, unitOfMeasurement, totalQuantity, availableQuantity,
+              inUseQuantity, unavailableQuantity, availabilityStatus, dataReliability, dataSource, remarks
+
+File        : f9569781-b264-4697-b344-8605bbfb3372.csv
+Rows        : 540
+Columns     : 14
+DataSources : DEMO_SCENARIO_NOT_A_HOSPITAL_RECORD
+SizeKB      : 104
+Headers     : snapshotDate, departmentCode, resourceCode, bedSubtype, unitOfMeasurement, censusCutoffTime,
+              totalQuantity, availableQuantity, inUseQuantity, unavailableQuantity, availabilityStatus,
+              dataReliability, dataSource, remarks
+
+
+
+PS D:\ResourceSync> Write-Host "`n========== 7. DATASET SOURCE LICENCE REGISTER ==========" -ForegroundColor Cyan
+
+========== 7. DATASET SOURCE LICENCE REGISTER ==========
+PS D:\ResourceSync> Import-Csv "datasets\metadata\dataset_sources.csv" |
+    Format-List *
+
+
+name              : NHS England UEC Daily SitRep
+organization      : NHS England
+url               : https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/04/Web-File-Timeseries-UEC-Da
+                    ily-SitRep.xlsx
+country           : United Kingdom
+resource          : General beds and critical care
+dates             : 2024-11-25 to 2025-03-30
+frequency         : Daily
+unit              : Bed counts
+licence           : Open Government Licence
+download_status   : DOWNLOADED
+validation_status : PENDING_VALIDATION
+notes             : Provider-level daily bed data; 15 worksheets; unvalidated management information; subject to
+                    revision for 14 days. Validate definitions and completeness before ML use.
+
+name              : Ireland ICU-BIS
+organization      : HIQA and NOCA
+url               : https://www.hiqa.ie/areas-we-work/health-information/data-collections/intensive-care-unit-bed-infor
+                    mation-system-icu
+country           : Ireland
+resource          : ICU beds
+dates             : March 2020 onward
+frequency         : Daily
+unit              : Bed counts
+licence           : VERIFY_DATASET_LICENCE
+download_status   : NOT_DOWNLOADED
+validation_status : PENDING_ACCESS_REVIEW
+notes             : Historic time series identified; hospital identifiers and data dictionary access need investigation
+
+name              : Indiana ICU beds and ventilators
+organization      : Indiana Data Hub via indianacovid19data
+url               : https://ercbk.github.io/indianacovid19data/articles/data-dictionary.html
+country           : United States
+resource          : ICU beds and ventilators
+dates             : 2020-02-26 to 2021-11-22
+frequency         : Daily
+unit              : Resource counts
+licence           : VERIFY_DATASET_LICENCE
+download_status   : NOT_DOWNLOADED
+validation_status : PENDING_VALIDATION
+notes             : State-level historical data; supplementary research candidate
+
+name              : NHS England March 2026 Monthly Beds
+organization      : NHS England
+url               : https://www.england.nhs.uk/statistics/statistical-work-areas/uec-sitrep/
+country           : United Kingdom
+resource          : General beds and critical care
+dates             : March 2026
+frequency         : Monthly averages
+unit              : Bed counts
+licence           : Open Government Licence
+download_status   : DOWNLOADED
+validation_status : VALIDATED_REFERENCE_ONLY
+notes             : Monthly provider-level bed availability and occupancy averages; reference data only, not daily
+                    forecasting training data.
+
+
+
+PS D:\ResourceSync> Write-Host "`n========== 8. SCMD MANIFEST VERIFICATION ==========" -ForegroundColor Cyan
+
+========== 8. SCMD MANIFEST VERIFICATION ==========
+PS D:\ResourceSync> $Manifest = Import-Csv "datasets\metadata\SCMD_download_manifest.csv"
+PS D:\ResourceSync> $ManifestResults = foreach ($Entry in $Manifest) {
+    $Path = Join-Path "datasets\raw\medicines" ($Entry.Resource + ".csv")
+
+    if (Test-Path $Path) {
+        $Item = Get-Item $Path
+        $Hash = (Get-FileHash $Path -Algorithm SHA256).Hash
+
+        [PSCustomObject]@{
+            Resource = $Entry.Resource
+            Exists = $true
+            ExpectedBytes = [long]$Entry.ExpectedBytes
+            ActualBytes = $Item.Length
+            SizeMatches = ($Item.Length -eq [long]$Entry.ExpectedBytes)
+            HashMatches = ($Hash -eq $Entry.SHA256)
+        }
+    } else {
+        [PSCustomObject]@{
+            Resource = $Entry.Resource
+            Exists = $false
+            ExpectedBytes = [long]$Entry.ExpectedBytes
+            ActualBytes = 0
+            SizeMatches = $false
+            HashMatches = $false
+        }
+    }
+}
+PS D:\ResourceSync> $ManifestResults | Group-Object Exists, SizeMatches, HashMatches |
+    Select-Object Name, Count | Format-Table -AutoSize
+
+Name             Count
+----             -----
+True, True, True    84
+
+
+PS D:\ResourceSync> Write-Host "`n========== 9. MODEL AND RESEARCH ARTIFACTS ==========" -ForegroundColor Cyan
+
+========== 9. MODEL AND RESEARCH ARTIFACTS ==========
+PS D:\ResourceSync> $Files |
+    Where-Object {
+        $_.FullName -match '(?i)model|forecast|evaluation|metrics|research|training|supervised'
+    } |
+    Group-Object {
+        ($_.FullName.Substring("D:\ResourceSync\".Length) -split '\\')[0]
+    } |
+    Select-Object Name, Count |
+    Format-Table -AutoSize
+
+Name       Count
+----       -----
+backend       15
+datasets      72
+frontend       1
+ml-service    57
+
+
+PS D:\ResourceSync> Write-Host "`n========== 10. GIT IGNORE RULES ==========" -ForegroundColor Cyan
+
+========== 10. GIT IGNORE RULES ==========
+PS D:\ResourceSync> Get-Content .gitignore
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python generated files
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.venv/
+
+# Node generated files
+**/node_modules/
+frontend/dist/
+
+# Maven generated files
+backend/target/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local logs
+*.log
+PS D:\ResourceSync> if (Test-Path backend\.gitignore) {
+    Write-Host "`n--- BACKEND GITIGNORE ---"
+    Get-Content backend\.gitignore
+}
+
+--- BACKEND GITIGNORE ---
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.credentials.local
+*.secret
+PS D:\ResourceSync> Write-Host "`n========== 11. CURRENTLY IGNORED FILES ==========" -ForegroundColor Cyan
+
+========== 11. CURRENTLY IGNORED FILES ==========
+PS D:\ResourceSync> git status --short --ignored
+
+PS D:\ResourceSync> Write-Host "`n========== 12. FILES ABOVE 100 MB ==========" -ForegroundColor Cyan
+
+========== 12. FILES ABOVE 100 MB ==========
+PS D:\ResourceSync> $Files |
+    Where-Object { $_.Length -ge 100MB } |
+    Select-Object @{
+        Name = "RelativePath"
+        Expression = { $_.FullName.Substring("D:\ResourceSync\".Length) }
+    }, @{
+        Name = "SizeMB"
+        Expression = { [math]::Round($_.Length / 1MB, 2) }
+    } |
+    Format-Table -AutoSize
+
+RelativePath                                                                  SizeMB
+------------                                                                  ------
+datasets\processed\medicines\SCMD_research_candidates_strict_observations.csv 803.27
+
+
+PS D:\ResourceSync> Write-Host "`n========== 13. GIT TRACKING SUMMARY ==========" -ForegroundColor Cyan
+
+========== 13. GIT TRACKING SUMMARY ==========
+PS D:\ResourceSync> Write-Host "Tracked files:"
+Tracked files:
+PS D:\ResourceSync> git ls-files | Measure-Object -Line
+
+Lines Words Characters Property
+----- ----- ---------- --------
+    0
+
+
+PS D:\ResourceSync> Write-Host "Untracked non-ignored files:"
+Untracked non-ignored files:
+PS D:\ResourceSync> git ls-files --others --exclude-standard | Measure-Object -Line
+
+Lines Words Characters Property
+----- ----- ---------- --------
+  644
+
+
+PS D:\ResourceSync> Write-Host "`n========== AUDIT COMPLETE ==========" -ForegroundColor Green
+
+========== AUDIT COMPLETE ==========
+PS D:\ResourceSync> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261226143100
+**********************

@@ -1,0 +1,12 @@
+package resourcesync.backend.enums;
+
+public enum RejectionReasonCode {
+    UNIT_MISMATCH,
+    RECONCILIATION_ERROR,
+    SOURCE_UNVERIFIED,
+    POSSIBLE_DUPLICATE,
+    IMPLAUSIBLE_VALUE,
+    WRONG_ASSET_IDENTITY,
+    DATA_QUALITY_INSUFFICIENT,
+    OTHER
+}

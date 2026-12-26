@@ -1,0 +1,89 @@
+{
+  "evaluation_period": "2026-03-02 to 2026-03-29",
+  "source_feature_file": "D:\\ResourceSync\\datasets\\processed\\supervised\\2526_frozen_evaluation\\nhs_2526_frozen_evaluation_features.csv",
+  "source_feature_sha256": "f0d5bf635fc53bba97b6af4813313cba2bcf558499e38a16e8dd2ca5dd968cfb",
+  "total_evaluation_samples": 14784,
+  "categories": [
+    "ADULT_CRITICAL_CARE",
+    "GENERAL_ACUTE",
+    "NEONATAL_ICU",
+    "PAEDIATRIC_ICU"
+  ],
+  "forecast_origins": [
+    "2026-03-01",
+    "2026-03-08",
+    "2026-03-15",
+    "2026-03-22"
+  ],
+  "horizons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "comparison_policy": "Model and persistence are evaluated on all 3696 samples per category. Seasonal naive is evaluated only where the exact origin-minus-seven-day observation is available. All three methods are also compared on this identical matched subset.",
+  "model_policy": "Frozen candidate artifacts loaded for inference only. No training, fine-tuning, recalibration, or artifact modification.",
+  "model_metadata": {
+    "ADULT_CRITICAL_CARE": {
+      "artifact": "adult_critical_care_lightgbm.joblib",
+      "model_name": "LIGHTGBM",
+      "artifact_sha256": "70961fd20cb6fb55c8f964600a12e4445deec04584ae8dd9286ccb2b7e7442ad",
+      "numeric_feature_count": 9,
+      "provider_feature_count": 132,
+      "total_model_inputs": 141,
+      "evaluation_samples": 3696,
+      "seasonal_matched_samples": 3689,
+      "missing_seasonal_lags": 7,
+      "predictions_clipped_at_zero": true,
+      "retrained": false
+    },
+    "GENERAL_ACUTE": {
+      "artifact": "general_acute_xgboost.joblib",
+      "model_name": "XGBOOST",
+      "artifact_sha256": "d15e10c2c4ee8c7cd88d7472384955ed9b4ce8fe6b031b23bdf6af0058b8bd35",
+      "numeric_feature_count": 9,
+      "provider_feature_count": 132,
+      "total_model_inputs": 141,
+      "evaluation_samples": 3696,
+      "seasonal_matched_samples": 3689,
+      "missing_seasonal_lags": 7,
+      "predictions_clipped_at_zero": true,
+      "retrained": false
+    },
+    "NEONATAL_ICU": {
+      "artifact": "neonatal_icu_xgboost.joblib",
+      "model_name": "XGBOOST",
+      "artifact_sha256": "12f4a7d431684b7d27f46490dcbfd6ea26b8a07f61ab06fbe2e590a0855f204d",
+      "numeric_feature_count": 9,
+      "provider_feature_count": 132,
+      "total_model_inputs": 141,
+      "evaluation_samples": 3696,
+      "seasonal_matched_samples": 3689,
+      "missing_seasonal_lags": 7,
+      "predictions_clipped_at_zero": true,
+      "retrained": false
+    },
+    "PAEDIATRIC_ICU": {
+      "artifact": "paediatric_icu_lightgbm.joblib",
+      "model_name": "LIGHTGBM",
+      "artifact_sha256": "91796a8823969ab634cbaec170416ebc50be58106950e675a6f196670bbe2aeb",
+      "numeric_feature_count": 9,
+      "provider_feature_count": 132,
+      "total_model_inputs": 141,
+      "evaluation_samples": 3696,
+      "seasonal_matched_samples": 3689,
+      "missing_seasonal_lags": 7,
+      "predictions_clipped_at_zero": true,
+      "retrained": false
+    }
+  },
+  "outputs": [
+    "D:\\ResourceSync\\datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_frozen_predictions.csv",
+    "D:\\ResourceSync\\datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_category_metrics.csv",
+    "D:\\ResourceSync\\datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_horizon_metrics.csv",
+    "D:\\ResourceSync\\datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_provider_comparisons.csv"
+  ]
+}

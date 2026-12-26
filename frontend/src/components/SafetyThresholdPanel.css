@@ -1,0 +1,232 @@
+.threshold-section {
+  margin-top: 42px;
+}
+
+.threshold-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.threshold-heading h2 {
+  margin-top: 6px;
+}
+
+.threshold-readonly-note {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border: 1px solid #dce9ed;
+  border-radius: 7px;
+  background: #f0f6f8;
+  color: #42606a;
+  font-size: 11px;
+}
+
+.threshold-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.threshold-feedback-success {
+  border: 1px solid #cce8dc;
+  background: #eff9f4;
+  color: #247454;
+}
+
+.threshold-feedback-error {
+  border: 1px solid #f0d0cc;
+  background: #fff5f4;
+  color: #ad4037;
+}
+
+.threshold-empty {
+  margin-top: 16px;
+  padding: 24px 18px;
+  border: 1px dashed #d7e2e6;
+  border-radius: 9px;
+  background: #fff;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+}
+
+.threshold-empty strong {
+  display: block;
+  color: #344b59;
+}
+
+.threshold-empty p {
+  margin: 6px 0 0;
+}
+
+.threshold-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.threshold-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid #e3ebed;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.threshold-meta strong,
+.threshold-meta span,
+.threshold-meta small {
+  display: block;
+}
+
+.threshold-meta strong {
+  color: #243c4a;
+  font-size: 14px;
+}
+
+.threshold-meta span {
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.threshold-meta small {
+  margin-top: 4px;
+  color: #84949c;
+  font-size: 10px;
+}
+
+.threshold-editor-grid {
+  display: grid;
+  grid-template-columns: 175px 96px 84px 140px;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.threshold-grid-label {
+  color: #405866;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.threshold-editor input[type="number"],
+.threshold-grid-input {
+  width: 96px;
+  min-height: 34px;
+  padding: 6px 8px;
+  border: 1px solid #dce6e9;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 11px;
+  color: #344b59;
+  box-sizing: border-box;
+}
+
+.threshold-enabled-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #344b59;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.threshold-enabled-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.threshold-grid-btn {
+  width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1040px) {
+  .threshold-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .threshold-grid-label {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .threshold-editor-grid {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .threshold-editor input[type="number"],
+  .threshold-grid-input,
+  .threshold-grid-btn {
+    width: 100%;
+  }
+}
+
+.threshold-btn {
+  min-height: 34px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.threshold-btn-primary {
+  border: 1px solid #187f70;
+  background: #187f70;
+  color: #fff;
+}
+
+.threshold-btn-primary:hover:not(:disabled) {
+  background: #12685d;
+}
+
+.threshold-btn-secondary {
+  border: 1px solid #dce6e9;
+  background: #fff;
+  color: #42606a;
+}
+
+.threshold-btn-secondary:hover:not(:disabled) {
+  border-color: #187f70;
+  color: #187f70;
+}
+
+.threshold-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.threshold-btn:focus-visible,
+.threshold-editor input:focus-visible {
+  outline: 2px solid #1b9b83;
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .threshold-heading,
+  .threshold-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

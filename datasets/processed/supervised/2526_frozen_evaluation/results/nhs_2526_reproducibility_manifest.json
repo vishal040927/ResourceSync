@@ -1,0 +1,232 @@
+﻿{
+    "project":  "ResourceSync",
+    "experiment":  "NHS 2025-26 Frozen Model Evaluation",
+    "generated_at":  "2026-12-23T01:50:18.3418417+05:30",
+    "evaluation_period":  "2026-03-02 to 2026-03-29",
+    "total_evaluation_samples":  14784,
+    "categories":  [
+                       "ADULT_CRITICAL_CARE",
+                       "GENERAL_ACUTE",
+                       "NEONATAL_ICU",
+                       "PAEDIATRIC_ICU"
+                   ],
+    "forecast_origins":  [
+                             "2026-03-01",
+                             "2026-03-08",
+                             "2026-03-15",
+                             "2026-03-22"
+                         ],
+    "forecast_horizons":  [
+                              1,
+                              2,
+                              3,
+                              4,
+                              5,
+                              6,
+                              7
+                          ],
+    "methodology":  {
+                        "comparison_policy":  "Model and persistence are evaluated on all 3696 samples per category. Seasonal naive is evaluated only where the exact origin-minus-seven-day observation is available. All three methods are also compared on this identical matched subset.",
+                        "model_policy":  "Frozen candidate artifacts loaded for inference only. No training, fine-tuning, recalibration, or artifact modification.",
+                        "feature_sha256":  "f0d5bf635fc53bba97b6af4813313cba2bcf558499e38a16e8dd2ca5dd968cfb",
+                        "numeric_features_per_model":  9,
+                        "provider_features_per_model":  132,
+                        "total_model_inputs":  141,
+                        "prediction_clipping_at_zero":  true,
+                        "model_retraining_performed":  false
+                    },
+    "selected_model_mapping":  {
+                                   "ADULT_CRITICAL_CARE":  {
+                                                               "artifact":  "adult_critical_care_lightgbm.joblib",
+                                                               "model_name":  "LIGHTGBM",
+                                                               "artifact_sha256":  "70961fd20cb6fb55c8f964600a12e4445deec04584ae8dd9286ccb2b7e7442ad",
+                                                               "numeric_feature_count":  9,
+                                                               "provider_feature_count":  132,
+                                                               "total_model_inputs":  141,
+                                                               "evaluation_samples":  3696,
+                                                               "seasonal_matched_samples":  3689,
+                                                               "missing_seasonal_lags":  7,
+                                                               "predictions_clipped_at_zero":  true,
+                                                               "retrained":  false
+                                                           },
+                                   "GENERAL_ACUTE":  {
+                                                         "artifact":  "general_acute_xgboost.joblib",
+                                                         "model_name":  "XGBOOST",
+                                                         "artifact_sha256":  "d15e10c2c4ee8c7cd88d7472384955ed9b4ce8fe6b031b23bdf6af0058b8bd35",
+                                                         "numeric_feature_count":  9,
+                                                         "provider_feature_count":  132,
+                                                         "total_model_inputs":  141,
+                                                         "evaluation_samples":  3696,
+                                                         "seasonal_matched_samples":  3689,
+                                                         "missing_seasonal_lags":  7,
+                                                         "predictions_clipped_at_zero":  true,
+                                                         "retrained":  false
+                                                     },
+                                   "NEONATAL_ICU":  {
+                                                        "artifact":  "neonatal_icu_xgboost.joblib",
+                                                        "model_name":  "XGBOOST",
+                                                        "artifact_sha256":  "12f4a7d431684b7d27f46490dcbfd6ea26b8a07f61ab06fbe2e590a0855f204d",
+                                                        "numeric_feature_count":  9,
+                                                        "provider_feature_count":  132,
+                                                        "total_model_inputs":  141,
+                                                        "evaluation_samples":  3696,
+                                                        "seasonal_matched_samples":  3689,
+                                                        "missing_seasonal_lags":  7,
+                                                        "predictions_clipped_at_zero":  true,
+                                                        "retrained":  false
+                                                    },
+                                   "PAEDIATRIC_ICU":  {
+                                                          "artifact":  "paediatric_icu_lightgbm.joblib",
+                                                          "model_name":  "LIGHTGBM",
+                                                          "artifact_sha256":  "91796a8823969ab634cbaec170416ebc50be58106950e675a6f196670bbe2aeb",
+                                                          "numeric_feature_count":  9,
+                                                          "provider_feature_count":  132,
+                                                          "total_model_inputs":  141,
+                                                          "evaluation_samples":  3696,
+                                                          "seasonal_matched_samples":  3689,
+                                                          "missing_seasonal_lags":  7,
+                                                          "predictions_clipped_at_zero":  true,
+                                                          "retrained":  false
+                                                      }
+                               },
+    "source_artifacts":  [
+                             {
+                                 "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\nhs_2526_frozen_evaluation_features.csv",
+                                 "exists":  true,
+                                 "bytes":  2157846,
+                                 "sha256":  "f0d5bf635fc53bba97b6af4813313cba2bcf558499e38a16e8dd2ca5dd968cfb"
+                             },
+                             {
+                                 "path":  "datasets\\processed\\nhs_uec_bed_observations_2526.csv",
+                                 "exists":  true,
+                                 "bytes":  8628521,
+                                 "sha256":  "98adf29282799e0fcaaca9a646e36b03991d838bafa034e49881f41c53f0fa65"
+                             },
+                             {
+                                 "path":  "datasets\\raw\\beds\\Web-File-Timeseries-UEC-Daily-SitRep-2526-ed389pw.xlsx",
+                                 "exists":  true,
+                                 "bytes":  2523050,
+                                 "sha256":  "baf89656dd7cd0da2814eef72edf426e00db429b1068de0bb0f473a28ec962d2"
+                             }
+                         ],
+    "model_artifacts":  [
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\adult_critical_care_lightgbm.joblib",
+                                "exists":  true,
+                                "bytes":  602708,
+                                "sha256":  "70961fd20cb6fb55c8f964600a12e4445deec04584ae8dd9286ccb2b7e7442ad"
+                            },
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\adult_critical_care_xgboost.joblib",
+                                "exists":  true,
+                                "bytes":  669065,
+                                "sha256":  "9dcf46c976b85f3c815d28ce6a5a5bbe62c868eec4e6a9b9b78ff54c7f9d994a"
+                            },
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\general_acute_lightgbm.joblib",
+                                "exists":  true,
+                                "bytes":  595819,
+                                "sha256":  "5c3f4f63d955f0d1bb2ba4bf9693790f2ddc521818ef0ed6c12ef08431bf821c"
+                            },
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\general_acute_xgboost.joblib",
+                                "exists":  true,
+                                "bytes":  689799,
+                                "sha256":  "d15e10c2c4ee8c7cd88d7472384955ed9b4ce8fe6b031b23bdf6af0058b8bd35"
+                            },
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\neonatal_icu_lightgbm.joblib",
+                                "exists":  true,
+                                "bytes":  604886,
+                                "sha256":  "62ded90f22fd6b6ae0d64885fc50bede945718183a361afe1e740c573db684ce"
+                            },
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\neonatal_icu_xgboost.joblib",
+                                "exists":  true,
+                                "bytes":  688572,
+                                "sha256":  "12f4a7d431684b7d27f46490dcbfd6ea26b8a07f61ab06fbe2e590a0855f204d"
+                            },
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\paediatric_icu_lightgbm.joblib",
+                                "exists":  true,
+                                "bytes":  595594,
+                                "sha256":  "91796a8823969ab634cbaec170416ebc50be58106950e675a6f196670bbe2aeb"
+                            },
+                            {
+                                "path":  "ml-service\\models\\final_candidates\\paediatric_icu_xgboost.joblib",
+                                "exists":  true,
+                                "bytes":  662124,
+                                "sha256":  "44de9b0350e705c8e154ceb16e1862500d6420a94fbdaad4549d80b6b31f19a8"
+                            }
+                        ],
+    "workflow_scripts":  [
+                             {
+                                 "path":  "ml-service\\app\\extract_nhs_2526_observations.py",
+                                 "exists":  true,
+                                 "bytes":  5959,
+                                 "sha256":  "744e626151efa3a5f33324dc032a9af6a91df269139429e8d885a5f9d10f7ac1"
+                             },
+                             {
+                                 "path":  "ml-service\\app\\audit_nhs_2526_extracted_csv.py",
+                                 "exists":  true,
+                                 "bytes":  6936,
+                                 "sha256":  "be15c6d1ffabbbbd643e853d8b6642cedd6dddc9deee88a24aa18c1c043497f7"
+                             },
+                             {
+                                 "path":  "ml-service\\app\\build_nhs_2526_frozen_evaluation_features.py",
+                                 "exists":  true,
+                                 "bytes":  16489,
+                                 "sha256":  "281de98428f5c398d4de48316c6e3b304bdbb37218f172a010d420bf85a606a4"
+                             },
+                             {
+                                 "path":  "ml-service\\app\\evaluate_nhs_2526_frozen_models.py",
+                                 "exists":  true,
+                                 "bytes":  16908,
+                                 "sha256":  "938927d6368a160879cbfceda233c9315b2a5bedfd3307172901972f4b27d101"
+                             }
+                         ],
+    "evaluation_outputs":  [
+                               {
+                                   "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_category_metrics.csv",
+                                   "exists":  true,
+                                   "bytes":  2630,
+                                   "sha256":  "4444a48d4d21198aad40d1b730072d8422ce16bf5f8c57f70a37215ecc430312"
+                               },
+                               {
+                                   "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_evaluation_metadata.json",
+                                   "exists":  true,
+                                   "bytes":  3589,
+                                   "sha256":  "7f94dceccde84f2cee618a2728dbf8b6c091a983e51f00da23c0521f90a86c4d"
+                               },
+                               {
+                                   "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_frozen_predictions.csv",
+                                   "exists":  true,
+                                   "bytes":  3004157,
+                                   "sha256":  "f99e5386e4fd040cb694fd01dbfe5148e4ee85eaf8d45e14a25d72108d7f72ed"
+                               },
+                               {
+                                   "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_horizon_metrics.csv",
+                                   "exists":  true,
+                                   "bytes":  17755,
+                                   "sha256":  "166db66abdb485e14c7aa0dd8dbe0b9cd06bf40a1330691ddfaa8ecd594fc90a"
+                               },
+                               {
+                                   "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_origin_horizon_diagnostics.csv",
+                                   "exists":  true,
+                                   "bytes":  7826,
+                                   "sha256":  "8c4e269a79148da78d9bf1557cf9295cf4596fafb2a63f9b2378e45e9c6214c4"
+                               },
+                               {
+                                   "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_provider_comparisons.csv",
+                                   "exists":  true,
+                                   "bytes":  907,
+                                   "sha256":  "5717c1133f1535699c692c1b5424c16e4fd0d5d6dc848ecb312bca5850137d22"
+                               },
+                               {
+                                   "path":  "datasets\\processed\\supervised\\2526_frozen_evaluation\\results\\nhs_2526_provider_horizon_diagnostics.csv",
+                                   "exists":  true,
+                                   "bytes":  215755,
+                                   "sha256":  "5e5b1d100f236dd83b585f5d9a66bf35df3f7c760b0a933eb1ec0bf28cebd831"
+                               }
+                           ]
+}

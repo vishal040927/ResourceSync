@@ -1,0 +1,39 @@
+{
+  "dataset": "D:\\ResourceSync\\datasets\\processed\\supervised\\nhs_supervised_forecasting_features_v3.csv",
+  "dataset_version": "V3",
+  "evaluation": "temporal_final_holdout",
+  "training_splits": [
+    "TRAIN",
+    "VALIDATION"
+  ],
+  "test_split": "TEST",
+  "categories": [
+    "ADULT_CRITICAL_CARE",
+    "GENERAL_ACUTE",
+    "NEONATAL_ICU",
+    "PAEDIATRIC_ICU"
+  ],
+  "expected_test_rows_per_category": 3696,
+  "expected_total_test_rows": 14784,
+  "expected_providers_per_category": 132,
+  "expected_origins_per_category": 4,
+  "numeric_features": [
+    "last_observed_occupancy",
+    "last_observation_age_days",
+    "lag_7_calendar",
+    "lag_7_available",
+    "mean_last_7_observations",
+    "mean_last_14_observations",
+    "last_observed_open_beds",
+    "day_of_week",
+    "forecast_horizon"
+  ],
+  "model_configurations": "Fixed configurations; no hyperparameter search",
+  "random_seed": 42,
+  "xgboost_version": "3.5.0",
+  "lightgbm_version": "4.7.0",
+  "minimum_common_coverage_percent": 70.0,
+  "minimum_candidate_coverage_percent": 95.0,
+  "model_artifacts_role": "RESEARCH_ONLY_NOT_APPROVED_FOR_DEPLOYMENT",
+  "automatic_retraining": false
+}

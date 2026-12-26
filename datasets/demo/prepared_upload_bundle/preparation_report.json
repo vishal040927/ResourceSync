@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "source": "02_beds_daily_demo.csv",
+      "outputs": [
+        "synthetic_beds_v1.csv",
+        "synthetic_beds_v2.csv"
+      ],
+      "templates": [
+        "BED_SNAPSHOT_V1",
+        "BED_SNAPSHOT_V2"
+      ],
+      "rows": 540,
+      "date_range": "2025-01-01..2025-06-29",
+      "duplicates": 0,
+      "rejected_rows": 0,
+      "result": "COMPATIBLE"
+    },
+    {
+      "source": "03_oxygen_daily_demo.csv",
+      "outputs": [
+        "synthetic_oxygen_lmo_v1.csv"
+      ],
+      "templates": [
+        "OXYGEN_DAILY_V1"
+      ],
+      "rows": 180,
+      "date_range": "2025-01-01..2025-06-29",
+      "duplicates": 0,
+      "rejected_rows": 360,
+      "warnings": [
+        "Excluded 180 DEMO-OXY-CYL-001 rows (unit 'litres' incompatible; cylinder capacity unspecified).",
+        "Excluded 180 DEMO-OXY-PSA-001 rows (flow_unit, avg_flow_rate, uptime_hours missing; not fabricated)."
+      ],
+      "result": "PARTIALLY_COMPATIBLE"
+    },
+    {
+      "source": "04_medicine_daily_demo.csv",
+      "outputs": [
+        "synthetic_medicines_v1.csv"
+      ],
+      "templates": [
+        "MEDICINE_DAILY_V1"
+      ],
+      "rows": 720,
+      "date_range": "2025-01-01..2025-06-29",
+      "duplicates": 0,
+      "rejected_rows": 0,
+      "result": "COMPATIBLE"
+    },
+    {
+      "source": "05_medicine_batch_register_demo.csv",
+      "outputs": [],
+      "templates": [
+        "MEDICINE_BATCH_V1"
+      ],
+      "rows": 4,
+      "result": "INCOMPATIBLE",
+      "warnings": [
+        "Source file contains 4 180-day aggregate summaries without per-movement observationDate or movementType; movement dates were not fabricated."
+      ]
+    }
+  ]
+}

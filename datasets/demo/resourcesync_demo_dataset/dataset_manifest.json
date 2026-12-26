@@ -1,0 +1,35 @@
+{
+  "resource_register_rows": 10,
+  "bed_daily_rows": 540,
+  "oxygen_daily_rows": 540,
+  "medicine_daily_rows": 720,
+  "medicine_batch_rows": 4,
+  "date_start": "2025-01-01",
+  "date_end": "2025-06-29",
+  "all_files_labelled": true,
+  "revision": "offline-corrected-2026-12-25",
+  "site_id": "DEMO-SITE-001",
+  "record_classification": "ILLUSTRATIVE_SYNTHETIC_DEMO",
+  "provenance_status": "CONFIRMED_SYNTHETIC",
+  "quarantined": true,
+  "source_reference": "DEMO_SCENARIO_NOT_A_HOSPITAL_RECORD",
+  "unit_relabels": {
+    "DEMO-OXY-LMO-001": {
+      "original_unit": "litres",
+      "current_unit": "litres_lmo",
+      "conversion_basis": "1:1 exact identity relabel to Phase 7 canonical LMO unit"
+    },
+    "DEMO-MED-SALB-2.5": {
+      "original_unit": "nebules",
+      "current_unit": "units",
+      "conversion_basis": "1:1 discrete count relabel (1 single-dose 2.5 mg nebule = 1 unit)"
+    }
+  },
+  "unresolved_limitations": [
+    "DEMO-OXY-CYL-001 remains in 'litres' because cylinder size/capacity is not specified; no conversion to 'cylinders' was invented.",
+    "DEMO-OXY-CYL-001 logs 8-9 L unmet demand on 2025-04-03..2025-04-06 while opening_stock > 181,000 L (synthetic generator quirk).",
+    "DEMO-OXY-PSA-001 source CSV models a PSA plant as a depleting fixed stock tank (1,600 -> 0 Nm3, 142 zero-closing days) and lacks flow_unit/avg_flow_rate/peak_flow_rate/uptime_hours columns; no flow or uptime values were invented.",
+    "DEMO-OXY-LMO-001 illustrative magnitude (950,000 litres_lmo opening) is synthetic demo scale, not representative of a typical hospital VIE tank.",
+    "All 5 CSV files remain 0/5 incompatible as-is with Phase 7 production upload templates (BED_SNAPSHOT_V1/V2, OXYGEN_DAILY_V1, MEDICINE_DAILY_V1, MEDICINE_BATCH_V1)."
+  ]
+}

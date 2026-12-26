@@ -1,0 +1,116 @@
+SCMD BASELINE DIAGNOSTIC REPORT
+========================================================================
+Per-series records: 368,180
+Unique series: 184,090
+
+VALIDATION — SERIES-LEVEL DIAGNOSTICS
+------------------------------------------------------------------------
+Persistence MAE wins:       58,680
+Seasonal naïve MAE wins:    33,082
+Exact ties:                 283
+Persistence median MAE:     289.333333
+Seasonal naïve median MAE:  322.000000
+Persistence median WAPE:    0.286550
+Seasonal median WAPE:       0.326226
+Persistence median MASE:    1.028030
+Seasonal median MASE:       1.165845
+Persistence median bias:    -11.375000
+Seasonal median bias:       -11.333333
+
+TEST — SERIES-LEVEL DIAGNOSTICS
+------------------------------------------------------------------------
+Persistence MAE wins:       57,629
+Seasonal naïve MAE wins:    34,126
+Exact ties:                 290
+Persistence median MAE:     285.583333
+Seasonal naïve median MAE:  317.750000
+Persistence median WAPE:    0.285967
+Seasonal median WAPE:       0.324079
+Persistence median MASE:    0.998024
+Seasonal median MASE:       1.124343
+Persistence median bias:    -3.750000
+Seasonal median bias:       2.333333
+
+HORIZON-LEVEL MACRO METRICS
+------------------------------------------------------------------------
+Split       Method            Horizon    MAE          WAPE         Bias
+VALIDATION  PERSISTENCE         1        3040.8317     0.3891    -793.7334
+VALIDATION  PERSISTENCE         2        3132.7737     0.3982   -1103.8256
+VALIDATION  PERSISTENCE         3        2866.6279     0.4677     598.2431
+VALIDATION  PERSISTENCE         4        3198.8019     0.4277   -1037.6234
+VALIDATION  PERSISTENCE         5        3028.7516     0.4882     148.3378
+VALIDATION  PERSISTENCE         6        3131.8416     0.4932     169.6585
+VALIDATION  PERSISTENCE         7        3547.5752     0.4459   -1264.5228
+VALIDATION  PERSISTENCE         8        3570.6468     0.5034    -381.6523
+VALIDATION  PERSISTENCE         9        3618.9311     0.4954   -1126.9093
+VALIDATION  PERSISTENCE        10        3991.1167     0.5042   -1344.7051
+VALIDATION  PERSISTENCE        11        3334.9772     0.5776     538.4911
+VALIDATION  PERSISTENCE        12        3690.2563     0.5614    -454.2832
+VALIDATION  SEASONAL_NAIVE      1        3982.1373     0.5045   -1924.7184
+VALIDATION  SEASONAL_NAIVE      2        3830.2115     0.4922    -794.4096
+VALIDATION  SEASONAL_NAIVE      3        3322.0941     0.5550     809.9231
+VALIDATION  SEASONAL_NAIVE      4        3934.4094     0.4824   -1470.3623
+VALIDATION  SEASONAL_NAIVE      5        3227.1520     0.5266    -198.4183
+VALIDATION  SEASONAL_NAIVE      6        3369.4407     0.5138    -651.6185
+VALIDATION  SEASONAL_NAIVE      7        4087.0473     0.5419    -939.1205
+VALIDATION  SEASONAL_NAIVE      8        3842.1814     0.5493     229.7981
+VALIDATION  SEASONAL_NAIVE      9        3738.1235     0.5091   -1177.8101
+VALIDATION  SEASONAL_NAIVE     10        3935.1292     0.5381    -604.2803
+VALIDATION  SEASONAL_NAIVE     11        3408.2693     0.6294     581.7501
+VALIDATION  SEASONAL_NAIVE     12        3690.2563     0.5614    -454.2832
+TEST        PERSISTENCE         1        2800.6212     0.4041     480.9948
+TEST        PERSISTENCE         2        2787.2514     0.4514     640.9638
+TEST        PERSISTENCE         3        2821.1066     0.4857     785.0440
+TEST        PERSISTENCE         4        3188.6364     0.5027     -82.5999
+TEST        PERSISTENCE         5        3181.2321     0.5730    1285.5899
+TEST        PERSISTENCE         6        3152.0293     0.5434     715.8961
+TEST        PERSISTENCE         7        3156.5301     0.4962     -88.1775
+TEST        PERSISTENCE         8        3380.4050     0.5525     802.6296
+TEST        PERSISTENCE         9        3495.1014     0.5157    -654.1770
+TEST        PERSISTENCE        10        3240.7439     0.5550     411.6725
+TEST        PERSISTENCE        11        3503.6215     0.6691     927.0273
+TEST        PERSISTENCE        12        3561.5543     0.6077    -252.6461
+TEST        SEASONAL_NAIVE      1        3868.8644     0.5617     820.4450
+TEST        SEASONAL_NAIVE      2        3836.7696     0.6083    1290.5062
+TEST        SEASONAL_NAIVE      3        3338.9925     0.6234    -267.4823
+TEST        SEASONAL_NAIVE      4        3629.4656     0.6983     500.7403
+TEST        SEASONAL_NAIVE      5        3306.3460     0.6111     682.9689
+TEST        SEASONAL_NAIVE      6        3229.8172     0.6518      91.9544
+TEST        SEASONAL_NAIVE      7        3490.7560     0.5692     722.0621
+TEST        SEASONAL_NAIVE      8        3626.7961     0.6727     729.9988
+TEST        SEASONAL_NAIVE      9        3452.6643     0.5257      18.4491
+TEST        SEASONAL_NAIVE     10        3589.7589     0.6977    1302.0944
+TEST        SEASONAL_NAIVE     11        3276.3166     0.6152     -65.7470
+TEST        SEASONAL_NAIVE     12        3561.5543     0.6077    -252.6461
+
+VALIDATION ERROR DIFFERENCE DIAGNOSTICS
+------------------------------------------------------------------------
+Largest persistence advantages (negative = persistence better):
+Difference=-3585036.6667 | Trust=RM3 | Product=36441511000001101 | Unit=258773002
+Difference=-1995632.3333 | Trust=RRK | Product=42354411000001105 | Unit=258773002
+Difference=-1395791.6667 | Trust=RJ1 | Product=4940411000001102 | Unit=258773002
+Difference=-1074175.5383 | Trust=R1K | Product=4898311000001108 | Unit=258773002
+Difference=-867125.0000 | Trust=RKB | Product=4880611000001100 | Unit=258773002
+Difference=-747708.3333 | Trust=RJ1 | Product=17036511000001103 | Unit=258773002
+Difference=-676420.2375 | Trust=RJ1 | Product=4898311000001108 | Unit=258773002
+Difference=-623520.8333 | Trust=RJZ | Product=4940111000001107 | Unit=258773002
+Difference=-612691.6667 | Trust=RRK | Product=7393611000001100 | Unit=258773002
+Difference=-601768.9050 | Trust=RX1 | Product=4898311000001108 | Unit=258773002
+
+Largest persistence disadvantages (positive = seasonal better):
+Difference=407250.0000 | Trust=RXW | Product=4880611000001100 | Unit=258773002
+Difference=410341.6667 | Trust=RJ7 | Product=36035611000001106 | Unit=258773002
+Difference=434541.6667 | Trust=RHM | Product=4880611000001100 | Unit=258773002
+Difference=468125.0000 | Trust=RM3 | Product=4880611000001100 | Unit=258773002
+Difference=582583.3333 | Trust=RHQ | Product=4940411000001102 | Unit=258773002
+Difference=611172.0833 | Trust=RGT | Product=4940111000001107 | Unit=258773002
+Difference=728358.3333 | Trust=RJ7 | Product=4898311000001108 | Unit=258773002
+Difference=1331125.0000 | Trust=RJZ | Product=4880611000001100 | Unit=258773002
+Difference=1642125.0000 | Trust=RWA | Product=4880611000001100 | Unit=258773002
+Difference=2031407.9167 | Trust=RGT | Product=4880711000001109 | Unit=258773002
+
+INTERPRETATION NOTES
+- Series-level wins compare 12-month MAE within each series.
+- Macro WAPE is the average of per-series WAPE values with nonzero actual totals.
+- Median metrics show typical series behaviour, not volume-weighted performance.
+- These are descriptive diagnostics, not model-selection evidence from the test set.

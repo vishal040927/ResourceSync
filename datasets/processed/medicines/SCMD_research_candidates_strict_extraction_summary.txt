@@ -1,0 +1,33 @@
+SCMD STRICT RESEARCH COHORT EXTRACTION
+============================================================
+Source files read: 84
+Source rows scanned: 26,497,963
+Strict candidate series: 100,514
+Expected observations: 8,343,436
+Extracted observations: 8,343,436
+Series count mismatches: 0
+Series month-mask mismatches: 0
+Duplicate candidate-month records: 0
+Invalid quantities: 0
+Product-name mismatches: 0
+Unexpected candidate months: 0
+Negative candidate quantities: 0
+Missing files: 0
+Unexpected headers: 0
+
+VALIDATION CHECKS
+PASS: 84 source files read
+PASS: No missing source files
+PASS: No unexpected headers
+PASS: Extracted count equals expected count
+PASS: All series observation counts match
+PASS: All series month masks match
+PASS: No duplicate candidate-month records
+PASS: No invalid quantities
+PASS: No product-name mismatches
+PASS: No unexpected candidate months
+PASS: No negative quantities in selected cohort
+
+RESULT: ALL CHECKS PASSED
+Panel: D:\ResourceSync\datasets\processed\medicines\SCMD_research_candidates_strict_observations.csv
+Manifest: D:\ResourceSync\datasets\processed\medicines\SCMD_research_candidates_strict_series.csv

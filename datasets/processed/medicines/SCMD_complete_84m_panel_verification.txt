@@ -1,0 +1,29 @@
+SCMD COMPLETE 84-MONTH PANEL VERIFICATION
+=================================================================
+Panel rows scanned:              8,343,436
+Rows matching selected cohort:   7,731,780
+Rows outside selected cohort:    611,656
+Expected selected observations:  7,731,780
+Selected series:                 92,045
+Complete 84-month series:        92,045
+Incomplete series:               0
+Missing month slots:              0
+Duplicate records:                0
+Unexpected months:                0
+Invalid quantities:               0
+Negative quantities:              0
+Product-name mismatches:          0
+Unit-name mismatches:             0
+
+VALIDATION CHECKS
+PASS: Manifest series count
+PASS: Matched observation count
+PASS: All series have 84 months
+PASS: No duplicate records
+PASS: No unexpected months
+PASS: No invalid quantities
+PASS: No negative quantities
+PASS: Product names match
+PASS: Unit names match
+
+RESULT: ALL CHECKS PASSED

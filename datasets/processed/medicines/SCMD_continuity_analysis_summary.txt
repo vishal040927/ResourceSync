@@ -1,0 +1,16 @@
+SCMD FULL-HISTORY CONTINUITY ANALYSIS
+=======================================================
+files_expected: 84
+files_read: 84
+missing_files: 0
+unexpected_headers: 0
+rows_read: 26497963
+unique_trust_product_unit_series: 709053
+unique_product_unit_combinations: 13082
+duplicate_keys_detected: 0
+invalid_quantities: 0
+series_with_at_least_12_observed_months: 469355
+series_with_at_least_24_observed_months: 376570
+series_with_at_least_36_observed_months: 318422
+series_with_at_least_60_observed_months: 230567
+series_with_all_84_months: 98087
